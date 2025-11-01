@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Flappy Bird - With User Song</title>
+<title>AKSHSHIT</title>
 <style>
   html, body {
     height: 100%;
@@ -41,9 +41,9 @@
 </style>
 </head>
 <body>
-<h2>Flappy Head Bird - With Music!</h2>
+<h2>Flappy Head Bird - Tap & Key Supported</h2>
 <audio id="bgmusic" src="Saiyaara-Modi.mp3" loop></audio>
-<canvas id="game"></canvas>
+nvas id id="game"></canvas>
 <script>
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
@@ -135,7 +135,7 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.font = `${Math.max(canvas.width, canvas.height) * 0.03}px Arial`;
       ctx.fillStyle = 'blue';
-      ctx.fillText('Press Space to Start', canvas.width * 0.35, canvas.height / 2);
+      ctx.fillText('Tap or Press Space to Start', canvas.width * 0.28, canvas.height / 2);
       drawBird();
       requestAnimationFrame(update);
       return;
@@ -146,7 +146,7 @@
       ctx.fillStyle = 'red';
       ctx.fillText('Game Over!', canvas.width * 0.32, canvas.height / 2 - Math.max(canvas.width, canvas.height) * 0.03);
       ctx.font = `${Math.max(canvas.width, canvas.height) * 0.033}px Arial`;
-      ctx.fillText('Press Space to Restart', canvas.width * 0.28, canvas.height / 2 + Math.max(canvas.width, canvas.height) * 0.03);
+      ctx.fillText('Tap or Press Space to Restart', canvas.width * 0.22, canvas.height / 2 + Math.max(canvas.width, canvas.height) * 0.03);
       return;
     }
 
@@ -200,9 +200,22 @@
     requestAnimationFrame(update);
   }
 
+  // Keyboard support
   document.addEventListener('keydown', function(e) {
+    if (e.code === 'Space') action();
+  });
+
+  // Phone/touch/mouse support
+  canvas.addEventListener('mousedown', action);
+  canvas.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    action();
+  }, { passive: false });
+
+  function action() {
+    const bgMusic = document.getElementById('bgmusic');
     if (!gameStarted) {
-      document.getElementById('bgmusic').play();
+      bgMusic.play();
       resetGame();
       update();
     } else if (gameOver) {
@@ -211,7 +224,7 @@
     } else {
       bird.velocity = bird.lift;
     }
-  });
+  }
 
   let imagesLoaded = 0;
   function startIfImagesLoaded() {
