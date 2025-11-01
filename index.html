@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>AKSHSHIT</title>
+<title>Flappy Bird - Fixed Canvas & Mobile Tap Support</title>
 <style>
   html, body {
     height: 100%;
@@ -41,9 +41,9 @@
 </style>
 </head>
 <body>
-<h2>Flappy Head Bird - Tap & Key Supported</h2>
+<h2>Flappy Head Bird - Mobile & Keyboard Support</h2>
 <audio id="bgmusic" src="Saiyaara-Modi.mp3" loop></audio>
-nvas id id="game"></canvas>
+<canvas id="game"></canvas>
 <script>
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
@@ -205,7 +205,7 @@ nvas id id="game"></canvas>
     if (e.code === 'Space') action();
   });
 
-  // Phone/touch/mouse support
+  // Mobile/touch/mouse support on canvas
   canvas.addEventListener('mousedown', action);
   canvas.addEventListener('touchstart', function(e) {
     e.preventDefault();
@@ -233,7 +233,6 @@ nvas id id="game"></canvas>
   }
   birdImg.onload = pipeImg.onload = startIfImagesLoaded;
   birdImg.onerror = pipeImg.onerror = startIfImagesLoaded;
-
 </script>
 </body>
 </html>
